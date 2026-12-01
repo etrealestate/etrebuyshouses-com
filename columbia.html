@@ -799,6 +799,8 @@ src="https://www.facebook.com/tr?id=2138851106996280&ev=PageView&noscript=1"
         }).then(function (data) {
           if (!data || data.result !== 'ok') throw new Error('submit failed');
           status.textContent = 'Thanks — your details are on their way. We\'ll be in touch.';
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push({ 'event': 'lead_form_submit' });
           form.reset();
           if (GOOGLE_ADS_CONVERSION_ID && typeof gtag === 'function') {
             gtag('event', 'conversion', { 'send_to': GOOGLE_ADS_CONVERSION_ID });
